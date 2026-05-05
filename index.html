@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Base de Conhecimento</title>
+    <style>
+        :root { --primary: #4A90E2; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); }
+        
+        /* Estilo do Botão Flutuante */
+        #chat-widget { position: fixed; bottom: 20px; right: 20px; width: 350px; height: 500px; 
+                       background: white; border-radius: 15px; box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+                       display: flex; flex-direction: column; overflow: hidden; }
+
+        #chat-header { background: var(--primary); color: white; padding: 15px; font-weight: bold; }
+
+        #chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+
+        .message { padding: 8px 12px; border-radius: 15px; max-width: 80%; font-size: 14px; }
+        .user { align-self: flex-end; background: var(--primary); color: white; }
+        .bot { align-self: flex-start; background: #e9e9eb; color: #333; }
+
+        #chat-input-area { border-top: 1px solid #ddd; padding: 10px; display: flex; }
+        #chat-input { flex: 1; border: none; padding: 8px; outline: none; }
+        #send-btn { background: var(--primary); color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div id="chat-widget">
+    <div id="chat-header">Assistente Virtual</div>
+    <div id="chat-messages">
+        <div class="message bot">Olá! Como posso ajudar você hoje com base em nosso site?</div>
+    </div>
+    <div id="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Digite sua dúvida...">
+        <button id="send-btn">Enviar</button>
+    </div>
+</div>
+
+<script>
+    let sessionId = sessionStorage.getItem('chat_session_id');
+
+    if (!sessionId) {
+        sessionId = crypto.randomUUID(); // Gera algo como "123e4567-e89b-12d3-a456-426614174000"
+        sessionStorage.setItem('chat_session_id', sessionId);
+    }
+
+    const chatMessages = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    // URL do seu Webhook do n8n (Chat Trigger)
+    const N8N_WEBHOOK_UUID = "a0cb0697-5849-4821-a016-033d3fefb56e"
+    const N8N_WEBHOOK_URL = 'http://localhost:8000/webhook/'+N8N_WEBHOOK_UUID+'/chat';
+
+    async function sendMessage() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        // Adiciona mensagem do usuário na tela
+        appendMessage(text, 'user');
+        chatInput.value = '';
+
+        try {
+            const response = await fetch(N8N_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chatInput: text, sessionId: sessionId })
+            });
+
+            const data = await response.json();
+            // No n8n, a resposta costuma vir em um campo 'output' ou 'response'
+            appendMessage(data.output || "Desculpe, tive um problema ao processar.", 'bot');
+        } catch (error) {
+            appendMessage("Erro ao conectar com o servidor.", 'bot');
+        }
+    }
+
+    function appendMessage(text, side) {
+        const div = document.createElement('div');
+        div.className = `message ${side}`;
+        div.innerText = text;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+</script>
+
+</body>
+</html>

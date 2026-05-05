@@ -1,0 +1,34 @@
+GUIA DE CULTURA E PROCEDIMENTOS - TECHNOVA 2026
+
+1. POLÍTICA DE HOME OFFICE:
+A TechNova adota o modelo híbrido. Funcionários devem comparecer ao escritório físico (unidade Vila Olímpia) às terças e quintas-feiras. Os demais dias são de trabalho remoto opcional. A empresa fornece um auxílio-home-office mensal de R$ 150,00 para custeio de internet e energia.
+
+2. BENEFÍCIO SAÚDE E BEM-ESTAR:
+Nosso plano de saúde é Bradesco Saúde Top Nacional, sem coparticipação para consultas preventivas. Oferecemos também o benefício Gympass (plano Silver pago pela empresa) e sessões de terapia online gratuitas via plataforma Zenklub (limite de 4 sessões por mês).
+
+3. REQUISIÇÃO DE EQUIPAMENTOS:
+Para solicitar novos periféricos (monitores, teclados mecânicos ou cadeiras ergonômicas), o colaborador deve abrir um ticket no sistema Jira Service Management sob a categoria 'Facilities'. O prazo de entrega para itens em estoque é de 3 dias úteis.
+
+4. DIAS DE DESCANSO (DAY-OFF):
+Além das férias anuais, cada colaborador tem direito a um 'Day-Off' no mês do seu aniversário, que deve ser comunicado ao gestor com pelo menos 5 dias de antecedência.
+
+5. CÓDIGO DE VESTIMENTA:
+Não temos um código rígido. Valorizamos o conforto. No entanto, em reuniões presenciais com clientes externos, recomendamos o uso de traje casual-business (sem bermudas ou chinelos).
+
+6. FOLHA DE PAGAMENTO E HOLERITES:
+Os pagamentos são efetuados mensalmente no último dia útil de cada mês. Os holerites ficam disponíveis para consulta e download no portal 'Senior X' sob a aba 'Meus Comprovantes'. Erros ou divergências em horas extras devem ser reportados ao RH via e-mail (rh@technova.com.br) até o dia 20 de cada mês.
+
+7. SUPORTE TÉCNICO E SEGURANÇA DIGITAL:
+Todo colaborador recebe um notebook Dell Latitude ou MacBook Pro. É obrigatório o uso de autenticação em dois fatores (2FA) via Microsoft Authenticator em todas as ferramentas corporativas. Caso perca o acesso ou o equipamento apresente defeito, entre em contato com o suporte via Slack no canal #help-ti ou ligue para o ramal 404. É proibida a instalação de softwares não autorizados pela política de segurança.
+
+8. REEMBOLSO DE DESPESAS (VIAGENS E CLIENTES):
+Despesas com alimentação em visitas a clientes são reembolsadas até o limite de R$ 80,00 por refeição, mediante apresentação de nota fiscal (NF-e). Para viagens, a reserva de hotel e passagens deve ser feita pela plataforma 'Lemontech' com aprovação prévia do gestor imediato. O relatório de despesas deve ser submetido até 5 dias após o gasto.
+
+9. CANAL DE DENÚNCIAS E ÉTICA:
+Mantemos um ambiente de tolerância zero para assédio, discriminação ou condutas antiéticas. Denúncias podem ser feitas de forma anônima através do site etica.technova.com.br ou pelo telefone 0800-777-XXXX. Todas as denúncias são investigadas pelo Comitê de Ética em até 15 dias.
+
+10. EVENTOS E HAPPY HOURS:
+A TechNova promove um 'All Hands' (reunião geral) na última sexta-feira de cada trimestre. Após a reunião, acontece o Happy Hour oficial na sede Vila Olímpia, com custos cobertos pela empresa. Eventos de integração de times (Team Building) podem ser realizados semestralmente com orçamento de R$ 120,00 por pessoa, gerido pelo líder do time.
+
+11. PLANO DE CARREIRA E PDI:
+Ciclos de avaliação de desempenho ocorrem em Junho e Dezembro. Cada colaborador deve construir seu PDI (Plano de Desenvolvimento Individual) com o gestor através da plataforma 'Gupy Performance'. Promoções e ajustes salariais são discutidos prioritariamente após o fechamento do ciclo de Dezembro.
