@@ -29,7 +29,8 @@ services:
     networks:
       - n8n_network
   db:
-    image: postgres:15-alpine
+    #image: postgres:15-alpine
+    image: pgvector/pgvector:pg15
     container_name: n8n_db
     restart: unless-stopped
     environment:
@@ -38,14 +39,15 @@ services:
       POSTGRES_PASSWORD: ${DB_POSTGRESDB_PASSWORD}
     volumes:
       - pg_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_POSTGRESDB_USER}"]
       interval: 5s
       timeout: 5s
       retries: 5
+      start_period: 60s
     networks:
       - n8n_network
-
 
 networks:
   n8n_network:

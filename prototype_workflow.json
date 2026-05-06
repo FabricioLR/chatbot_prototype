@@ -6,30 +6,11 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        -16,
-        -192
+        0,
+        0
       ],
-      "id": "9a52fa86-2416-41c0-aa1d-e11a061af744",
+      "id": "174b2d68-be48-46ee-8551-34f520915030",
       "name": "When clicking ‘Execute workflow’"
-    },
-    {
-      "parameters": {
-        "mode": "insert",
-        "memoryKey": {
-          "__rl": true,
-          "mode": "list",
-          "value": "vector_store_key"
-        },
-        "clearStore": true
-      },
-      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
-      "typeVersion": 1.3,
-      "position": [
-        480,
-        -192
-      ],
-      "id": "4e25c07d-8d42-4bdb-8d76-94e0d9b54a5a",
-      "name": "Simple Vector Store"
     },
     {
       "parameters": {
@@ -41,10 +22,10 @@
       "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
       "typeVersion": 1.1,
       "position": [
-        640,
-        -16
+        656,
+        176
       ],
-      "id": "fa06b79c-8371-4ce6-93b3-823b4cd220b2",
+      "id": "86eac8cc-c9c3-4742-9284-e425b49fbd2d",
       "name": "Default Data Loader"
     },
     {
@@ -55,14 +36,14 @@
       "type": "@n8n/n8n-nodes-langchain.embeddingsHuggingFaceInference",
       "typeVersion": 1,
       "position": [
-        480,
-        -16
+        496,
+        176
       ],
-      "id": "f2c2dd98-63ba-4c54-aa04-7ffd44e5f557",
+      "id": "8490cd71-9d51-48da-8e66-ef16b6b53a31",
       "name": "Embeddings HuggingFace Inference",
       "credentials": {
         "huggingFaceApi": {
-          "id": "yQUl5xTvl7e3fDYM",
+          "id": "dpVJ6wmOG1PlaL0U",
           "name": "Hugging Face account"
         }
       }
@@ -75,10 +56,10 @@
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1.1,
       "position": [
-        208,
-        -192
+        224,
+        0
       ],
-      "id": "ccb1ad29-7793-4d6c-8a13-031489d31cd8",
+      "id": "6e87efe3-99be-4bf3-9adc-7d5cba172d82",
       "name": "Read/Write Files from Disk"
     },
     {
@@ -91,10 +72,10 @@
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.4,
       "position": [
-        -144,
-        528
+        -128,
+        720
       ],
-      "id": "c2401a5d-e897-4c60-845b-6c11441e98a1",
+      "id": "f54588dc-b010-4f0c-8eed-5035f6d08e43",
       "name": "When chat message received",
       "webhookId": "a0cb0697-5849-4821-a016-033d3fefb56e"
     },
@@ -106,14 +87,14 @@
       "type": "@n8n/n8n-nodes-langchain.embeddingsHuggingFaceInference",
       "typeVersion": 1,
       "position": [
-        256,
-        848
+        272,
+        1056
       ],
-      "id": "3a8e085c-a935-46a6-88ef-aed9b766f8fd",
+      "id": "1f90fda7-d489-4f00-b748-349c52eb9bf9",
       "name": "Embeddings HuggingFace Inference1",
       "credentials": {
         "huggingFaceApi": {
-          "id": "yQUl5xTvl7e3fDYM",
+          "id": "dpVJ6wmOG1PlaL0U",
           "name": "Hugging Face account"
         }
       }
@@ -129,10 +110,10 @@
       "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
       "typeVersion": 1,
       "position": [
-        640,
-        144
+        656,
+        336
       ],
-      "id": "102dc052-8df7-4439-9cf2-47b913ff880b",
+      "id": "ff6e0568-ab01-4ac5-9378-b9a6ea9739b7",
       "name": "Recursive Character Text Splitter"
     },
     {
@@ -144,10 +125,10 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        16,
-        528
+        32,
+        720
       ],
-      "id": "cb10f69a-8ef5-43d1-90e1-91931c7b69a8",
+      "id": "a7dad2ca-e972-40a3-8994-88808a3851cb",
       "name": "AI Agent"
     },
     {
@@ -158,14 +139,14 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        16,
-        704
+        0,
+        896
       ],
-      "id": "c998762a-27d7-4c75-91c9-b7f27a90ca58",
+      "id": "7502dd01-f535-4a87-87cb-b43cc7733797",
       "name": "Groq Chat Model",
       "credentials": {
         "groqApi": {
-          "id": "0ozSP5PHFyx7XbIs",
+          "id": "rOY2YIVVxe9CeLsY",
           "name": "Groq account"
         }
       }
@@ -175,31 +156,53 @@
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.3,
       "position": [
-        128,
-        704
+        144,
+        896
       ],
-      "id": "d83e8919-1874-42eb-bb1a-6759e069ec39",
+      "id": "9c922f8c-ef0b-4698-9a82-d67acda03c37",
       "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
+      "typeVersion": 1.3,
+      "position": [
+        496,
+        0
+      ],
+      "id": "c48ebd6e-0a4d-4447-8c03-5f3eb8248b6a",
+      "name": "Postgres PGVector Store",
+      "credentials": {
+        "postgres": {
+          "id": "GePdEdtO8fTq4RnI",
+          "name": "Postgres account"
+        }
+      }
     },
     {
       "parameters": {
         "mode": "retrieve-as-tool",
         "toolDescription": "Útil para responder perguntas sobre TI, RH e políticas da TechNova. O input deve ser a pergunta do usuário em português.",
-        "memoryKey": {
-          "__rl": true,
-          "mode": "list",
-          "value": "vector_store_key"
-        },
-        "includeDocumentMetadata": false
+        "topK": 2,
+        "options": {}
       },
-      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePGVector",
       "typeVersion": 1.3,
       "position": [
-        256,
-        704
+        272,
+        896
       ],
-      "id": "e3092acc-1c6d-4815-b717-4124b7d1125c",
-      "name": "busca_manual"
+      "id": "600851ee-a70d-4a43-a907-46ffac22a7bb",
+      "name": "busca_manual1",
+      "credentials": {
+        "postgres": {
+          "id": "GePdEdtO8fTq4RnI",
+          "name": "Postgres account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -219,7 +222,7 @@
       "ai_document": [
         [
           {
-            "node": "Simple Vector Store",
+            "node": "Postgres PGVector Store",
             "type": "ai_document",
             "index": 0
           }
@@ -230,7 +233,7 @@
       "ai_embedding": [
         [
           {
-            "node": "Simple Vector Store",
+            "node": "Postgres PGVector Store",
             "type": "ai_embedding",
             "index": 0
           }
@@ -241,7 +244,7 @@
       "main": [
         [
           {
-            "node": "Simple Vector Store",
+            "node": "Postgres PGVector Store",
             "type": "main",
             "index": 0
           }
@@ -263,7 +266,7 @@
       "ai_embedding": [
         [
           {
-            "node": "busca_manual",
+            "node": "busca_manual1",
             "type": "ai_embedding",
             "index": 0
           }
@@ -303,7 +306,7 @@
         ]
       ]
     },
-    "busca_manual": {
+    "busca_manual1": {
       "ai_tool": [
         [
           {
@@ -320,11 +323,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "872d1e28-5b66-488c-99be-e486ad2f54c9",
+  "versionId": "51667be4-2c99-4bc3-86be-5ed1095dc4ac",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "6900f81f906b728db104218e38f674d887d9c21852a142b27b6b89ce14a6cefd"
+    "instanceId": "11420cefd8ba3916269a7b147d1bb50d85895f7e3b90fc8f8c694b06d75c12da"
   },
-  "id": "jly6jvAtFdf2ntfj",
+  "id": "jBEiNUmVC7uxsHgf",
   "tags": []
 }
