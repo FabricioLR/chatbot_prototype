@@ -9,7 +9,7 @@ A solução utiliza **Docker Compose** para orquestrar três serviços principai
 | :--- | :--- | :--- |
 | **Nginx** | Proxy Reverso & Hospedagem do Frontend | 8000 |
 | **N8N** | Motor de Automação e IA (Workflow) | 5678 |
-| **PostgreSQL** | Base de dados para persistência do N8N | 5432 |
+| **PostgreSQL** | Base de dados e vetores para persistência do N8N e Embeddings| 5432 |
 
 ---
 
@@ -21,7 +21,7 @@ O workflow fornecido executa dois processos fundamentais:
 * **Trigger**: Manual.
 * **Embeddings**: Utiliza o modelo `intfloat/multilingual-e5-large` (Hugging Face) para transformar texto em coordenadas matemáticas.
 * **Splitter**: O texto é dividido em blocos (chunks) para garantir que a IA receba contextos precisos e não exceda limites de tokens.
-> **Nota**: O texto deve ser armazenado em n8n_files/base_de_conhecimento.txt. E, por se tratar de um protótipo, os vetores são armazenados ainda em memória.
+> **Nota**: O texto deve ser armazenado em n8n_files/base_de_conhecimento.txt.
 
 ### 2. Agente de IA com RAG
 * **Chat Model**: Configurado para usar **Groq (llama-3.1-8b-instant)** pela sua alta velocidade.
@@ -39,6 +39,23 @@ Para que o projeto execute corretamente, deve configurar as seguintes chaves de 
 3.  **Ficheiro de Base**: Certifique-se de que o ficheiro `base_de_conhecimento.txt` está na pasta mapeada: `./n8n_files:/home/node/.n8n-files`.
 
 ---
+
+## Base de Conhecimento
+
+É preciso que um conteúdo de exemplo seja adicionado ao arquivo `n8n_files/base_de_conhecimento.txt`. O conteúdo atual desse arquivo foi gerado por meio da biblioteca Python chamada Faker utilizando o arquivo `fake_sentences.py`. Para gerar novos dados aleatórios com ele, é necessário seguir os passos:
+
+1. **Instalação**: 
+    Crie o ambiente virtual e instale a biblioteca Faker
+    ```bash
+    python -m venv .venv && .venv/bin/activate && pip install Faker
+    ```
+2. **Execução**: 
+    Execute o sript
+    ```bash
+    python fake_sentences.py
+    ```
+
+--
 
 ## 🖥️ Utilização
 1. **Variáveis de Ambiente**:
